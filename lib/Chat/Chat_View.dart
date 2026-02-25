@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:player_app/Chat/Player_Chat.dart';
 import 'package:player_app/Chat/User.model.dart';
+import 'package:player_app/UserDetailsScreen.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class Chat_View extends StatelessWidget {
   const Chat_View({super.key});
@@ -25,13 +27,27 @@ class Chat_View extends StatelessWidget {
           style: TextStyle(
               color: Colors.white, fontSize: 30, fontWeight: FontWeight.bold),
         ),
-        actions: const [
+        actions: [
           Padding(
-            padding: EdgeInsets.only(right: 10),
-            child: Icon(
-              Icons.settings,
-              size: 30,
-              color: Colors.white,
+            padding: const EdgeInsets.only(right: 10),
+            child: IconButton(
+              onPressed: () async {
+                final pref = await SharedPreferences.getInstance();
+                String name = pref.getString("username") ?? "";
+                String quote = pref.getString("motivationQuote") ?? "";
+                Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => UserDetailsScreen(
+                              userName: name,
+                              motivationQuote: quote,
+                            )));
+              },
+              icon: const Icon(
+                Icons.settings,
+                size: 30,
+                color: Colors.white,
+              ),
             ),
           )
         ],
